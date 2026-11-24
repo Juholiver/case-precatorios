@@ -1,0 +1,7 @@
+numero_processo,ente_devedor,data_apresentacao,total_pago,prazo_calculado
+123-62.2025.8.26.0053,Prefeitura de Sao Paulo,2025-10-03,0.0,2027-12-31
+0100542-72.2024.5.02.0044,ESTADO DE MINAS GERAIS ,2024-06-15,10700.0,2026-12-31
+3456789-64.2026.8.01.9999,Município de Campinas,2026-05-05,-5000.0,2028-12-31
+0000567-14.2025.8.13.0100,  Município de Rio Claro,2025-03-05,80000.0,2027-12-31
+1234567-90.2026.8.19.0077,Estado do Rio de Janeiro,2026-09-15,4000.2999999999997,2028-12-31
+0000891-95.2026.8.26.0200,Prefeitura de Salvador,2026-03-04,1200.0,2028-12-31
