@@ -1,0 +1,4 @@
+# Os arquivos em dados/brutos/ são a "verdade de entrada" do case:
+# qualquer normalização de fim de linha (LF -> CRLF) alteraria os bytes
+# originais e invalidaria a evidência (e o teste de hash da rotina de limpeza).
+dados/brutos/** -text
