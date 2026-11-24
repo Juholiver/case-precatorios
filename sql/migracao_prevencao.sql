@@ -53,10 +53,18 @@ CREATE TABLE processo (
     ente_devedor TEXT NOT NULL CHECK (trim(ente_devedor) <> ''),
     -- Datas como tipo DATA + checagem de formato: hoje vêm TEXT e chegam
     -- "45721" (serial do Excel) ou "03/04/2026" sem ninguém reclamar.
-    -- (Em SQLite: date(x) = x valida o formato ISO; em Postgres/MySQL
-    --  o tipo DATE já rejeita o resto.)
-    data_apresentacao DATE NOT NULL CHECK (date(data_apresentacao) = data_apresentacao),
-    prazo_legal DATE NOT NULL CHECK (date(prazo_legal) = prazo_legal),
+    -- A guarda é DUPLA (testada em tests/test_banco.py):
+    --   * GLOB exige o formato ISO AAAA-MM-DD (sem ele, date('03/04/2026')
+    --     devolve NULL e o CHECK passaria em silêncio);
+    --   * date(x) = x valida o calendário (SQLite normaliza '2026-11-31'
+    --     para '2026-12-01', que != original => rejeita).
+    -- (Em SQLite: assim; em Postgres/MySQL o tipo DATE já rejeita o resto.)
+    data_apresentacao DATE NOT NULL
+        CHECK (data_apresentacao GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+               AND date(data_apresentacao) = data_apresentacao),
+    prazo_legal DATE NOT NULL
+        CHECK (prazo_legal GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+               AND date(prazo_legal) = prazo_legal),
     valor_devido_centavos INTEGER NOT NULL CHECK (valor_devido_centavos > 0),
     criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -72,7 +80,9 @@ CREATE TABLE pagamento_evento (
     chave_hash TEXT NOT NULL UNIQUE,
     processo_id INTEGER NOT NULL
         REFERENCES processo(id) ON DELETE RESTRICT,  -- nunca apagar processo com pagamento
-    data_pagamento DATE NOT NULL CHECK (date(data_pagamento) = data_pagamento),
+    data_pagamento DATE NOT NULL
+        CHECK (data_pagamento GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+               AND date(data_pagamento) = data_pagamento),
     -- MOEDA EM CENTAVOS (INTEGER): nunca REAL. O hub.csv mostrou
     -- 4000.2999999999997 — artefato de ponto flutuante em dinheiro.
     -- (Em Postgres/MySQL o equivalente é NUMERIC/DECIMAL(18,2).)
@@ -89,7 +99,9 @@ CREATE TABLE estorno (
     id INTEGER PRIMARY KEY,
     pagamento_evento_id INTEGER NOT NULL
         REFERENCES pagamento_evento(id) ON DELETE RESTRICT,
-    data_estorno DATE NOT NULL CHECK (date(data_estorno) = data_estorno),
+    data_estorno DATE NOT NULL
+        CHECK (data_estorno GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+               AND date(data_estorno) = data_estorno),
     valor_centavos INTEGER NOT NULL CHECK (valor_centavos < 0),
     motivo TEXT NOT NULL CHECK (trim(motivo) <> ''),
     criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -119,7 +131,7 @@ CREATE TABLE rejeicao (
     id INTEGER PRIMARY KEY,
     importacao_id INTEGER NOT NULL REFERENCES importacao(id) ON DELETE CASCADE,
     linha INTEGER NOT NULL CHECK (linha > 0),
-    motivo TEXT NOT NULL,
+    motivo TEXT NOT NULL CHECK (trim(motivo) <> ''),
     -- Payload original preservado: permite corrigir e reprocessar DEPOIS,
     -- sem pedir o arquivo ao tribunal de novo.
     payload_original TEXT NOT NULL,

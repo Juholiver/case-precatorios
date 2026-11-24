@@ -1,0 +1,23 @@
+linha_json,numero_original,numero_normalizado,data_pagamento,valor_original,valor_normalizado,status,conta_no_total,motivos
+2,0000123-62.2025.8.26.0053,00001236220258260053,2026-11-18,10000.0,10000.00,ok,sim,
+3,0000123-62.2025.8.26.0053,00001236220258260053,2026-11-20,2500.5,2500.50,ok,sim,
+4,0000123-62.2025.8.26.0053,00001236220258260053,2026-11-21,3000.0,3000.00,ok,sim,
+5,0000123-62.2025.8.26.0053,00001236220258260053,2026-11-21,3000.0,3000.00,descartado,nao,repetição exata do evento da linha 4 (janela de 7 dias/reprocesso) — não somado
+6,0000123-62.2025.8.26.0053,00001236220258260053,2026-11-22,'',,descartado,nao,sem campo valor: não dá para inventar o número
+7,0100542-72.2024.5.02.0044,01005427220245020044,2026-11-19,"'R$ 1.234,56'",1234.56,corrigido,sim,"valor em texto 'R$ 1.234,56' convertido para 1.234,56"
+8,0100542-72.2024.5.02.0044,01005427220245020044,2026-11-23,5000.0,5000.00,ok,sim,
+9,0100542-72.2024.5.02.0044,01005427220245020044,2026-11-23,5000.0,5000.00,descartado,nao,repetição exata do evento da linha 8 (janela de 7 dias/reprocesso) — não somado
+10,0100542-72.2024.5.02.0044,01005427220245020044,2026-11-10,700.0,700.00,corrigido,sim,fora da janela documentada (2026-11-10 < 2026-11-18) — aceito com aviso
+11,3456789-64.2026.8.01.9999,34567896420268019999,2026-11-17,-5000.0,-5000.00,duvida,nao,"fora da janela documentada (2026-11-17 < 2026-11-18) — aceito com aviso | valor negativo (-5.000,00) sem regra definida (estorno?) — fora do total"
+12,3456789-64.2026.8.01.9999,34567896420268019999,2026-11-24,"'12,5'",12.50,corrigido,sim,"valor em texto '12,5' convertido para 12,50"
+13,0000567-14.2025.8.13.0100,00005671420258130100,2026-11-21,80000.0,80000.00,ok,sim,
+14,0000567-14.2025.8.13.0100,00005671420258130100,2026-11-21,450.0,450.00,corrigido,sim,data '21/11/2026' fora do ISO prometido — normalizada para 2026-11-21
+15,,,2026-11-18,1500.0,1500.00,descartado,nao,sem numero_processo: impossível vincular
+16,0000567-99.2025.8.13.0100,00005679920258130100,2026-11-20,2222.22,2222.22,duvida,nao,processo 0000567-99.2025.8.13.0100 não existe no hub nem no tribunal.csv (órfão) — confirmar origem | nota: dígito verificador não confere (módulo 97): número provavelmente digitado/trocado errado
+17,0000567-14.2025.8.13.0100 ,00005671420258130100,2026-11-22,333.33,333.33,corrigido,sim,espaços sobrando no número removidos (trim)
+18,1234567-90.2026.8.19.0077,12345679020268190077,2026-11-19,4000.0,4000.00,ok,sim,nota: dígito verificador não confere (módulo 97): número provavelmente digitado/trocado errado
+19,1234567-90.2026.8.19.0077,12345679020268190077,2026-11-20,0.1,0.10,ok,sim,nota: dígito verificador não confere (módulo 97): número provavelmente digitado/trocado errado
+20,1234567-90.2026.8.19.0077,12345679020268190077,2026-11-21,0.2,0.20,ok,sim,nota: dígito verificador não confere (módulo 97): número provavelmente digitado/trocado errado
+21,1234567-90.2026.8.19.0077,12345679020268190077,,999.99,999.99,duvida,nao,nota: dígito verificador não confere (módulo 97): número provavelmente digitado/trocado errado | data ilegível/inexistente ('2026-11-31')
+22,0000891-95.2026.8.26.0200,00008919520268260200,2026-11-20,1200.0,1200.00,ok,sim,
+23,9999999-10.2026.8.26.9999,99999991020268269999,2026-11-20,1200.0,1200.00,duvida,nao,processo 9999999-10.2026.8.26.9999 não existe no hub nem no tribunal.csv (órfão) — confirmar origem

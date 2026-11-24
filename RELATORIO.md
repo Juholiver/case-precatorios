@@ -366,7 +366,8 @@ CREATE TABLE processo (
               AND numero_normalizado NOT GLOB '*[^0-9]*'),
     ente_devedor TEXT NOT NULL CHECK (trim(ente_devedor) <> ''),
     data_apresentacao DATE NOT NULL
-        CHECK (date(data_apresentacao) = data_apresentacao),  -- não entra serial
+        CHECK (data_apresentacao GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+               AND date(data_apresentacao) = data_apresentacao),  -- não entra serial
     prazo_legal DATE NOT NULL,
     valor_devido_centavos INTEGER NOT NULL CHECK (valor_devido_centavos > 0)
 );
