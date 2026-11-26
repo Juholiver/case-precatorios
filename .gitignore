@@ -7,3 +7,7 @@ venv/
 
 # Saídas temporárias de depuração
 *.log
+
+# Guia de estudo pessoal para a entrevista — fica só na máquina local,
+# não faz parte do entregável do case (não versionar).
+GUIA_ENTREVISTA.md
